@@ -7,11 +7,14 @@ fn main() {
     loop {
         print!("> ");
         stdout().flush();
+        // Calling flush to display print statement with no newline to push it from the buffer,
+        // otherwise the prompt would stay hidden while read_line blocks
 
-        let mut input = String::new();
+        let mut input = String::new(); //input must be mutable since it will be borrowed later for read_line to store the data given by the user
         stdin().read_line(&mut input).unwrap();
 
-        let mut commands = input.trim().split(" | ").peekable();
+        let mut commands = input.trim().split(" | ").peekable(); 
+        // A pipe must be able to be peekable without consumption to determine following behaviors in the terminal
         let mut previous_command = None;
 
 
@@ -21,7 +24,7 @@ fn main() {
         let command = parts.next().unwrap();
         let args = parts;
 
-        //Creating the cd command
+        //Pattern matching the command and executing the named commands if they match the pattern with anonymous functions
         match command {
             "cd" => {
                 let blank_dir = args.peekable().peek()
