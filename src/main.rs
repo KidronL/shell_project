@@ -1,5 +1,5 @@
 use std::env;
-use std::io::*;
+use std::io::{ stdin, stdout, Write };
 use std::process::*;
 use std::path::*;
 
